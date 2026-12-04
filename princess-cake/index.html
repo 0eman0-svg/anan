@@ -1,0 +1,379 @@
+<title>أميرتي والكعك</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+/* Layout: sticky stage on one side, option panel on the other; stacks on phones. Single committed pastel look. */
+:root{--bg:#F6F0FF;--ink:#3A2A57;--soft:#7A6A99;--card:#FFFFFF;--line:#E4D8F7;--pink:#E0457B;--pink2:#FFD9E6;--mint:#46BFA5;--gold:#F5B335;
+--display:'Baloo Bhaijaan 2','Tajawal',system-ui,sans-serif;--body:'Tajawal',system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;
+padding-block:14px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(26px,5vw,38px);margin:0;color:var(--pink);line-height:1.2}
+.tabs{display:flex;gap:8px;background:var(--card);padding:5px;border-radius:999px;border:2px solid var(--line)}
+.tabs button{font:700 16px var(--body);border:0;background:none;color:var(--soft);padding:9px 22px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--pink);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.game{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px;align-items:start}
+.stagecol{position:sticky;top:env(safe-area-inset-top,0px)}
+.stage{background:linear-gradient(180deg,#FFE6F1 0%,#EAE0FF 100%);border-radius:28px;padding:14px 12px 8px;text-align:center;border:2px solid var(--line);min-height:300px}
+.stage h2{font-family:var(--display);font-weight:800;font-size:clamp(20px,3.6vw,28px);margin:0 0 4px;min-height:1.3em;overflow-wrap:anywhere}
+.stage svg{width:100%;max-height:min(62vh,520px);height:auto;display:block;margin:0 auto}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{font:700 17px var(--body);border:0;border-radius:16px;padding:12px 20px;cursor:pointer;background:var(--pink);color:#fff;flex:1 1 auto;box-shadow:0 3px 0 #b02e5c}
+.btn.alt{background:var(--card);color:var(--ink);box-shadow:0 3px 0 var(--line);border:2px solid var(--line)}
+.btn.mint{background:var(--mint);box-shadow:0 3px 0 #2f8f7a}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.panel{background:var(--card);border-radius:28px;border:2px solid var(--line);padding:14px;min-width:0}
+.cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px;border-bottom:2px dashed var(--line)}
+.cats button{flex:0 0 auto;font:700 15px var(--body);border:2px solid var(--line);background:#fff;color:var(--soft);border-radius:999px;padding:7px 15px;cursor:pointer}
+.cats button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.grp{margin-bottom:16px}
+.grp h3{font-size:15px;margin:0 0 8px;color:var(--soft);font-weight:700}
+.sw{display:flex;flex-wrap:wrap;gap:8px}
+.sw button{width:38px;height:38px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line);cursor:pointer;padding:0}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 4px var(--ink)}
+.ch{display:flex;flex-wrap:wrap;gap:8px}
+.ch button{font:700 15px var(--body);border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:9px 14px;cursor:pointer}
+.ch button[aria-pressed=true]{background:var(--pink2);border-color:var(--pink);color:#8a1e48}
+.name{width:100%;font:700 20px var(--body);padding:12px 14px;border-radius:14px;border:2px solid var(--line);color:var(--ink);background:#fff}
+.hint{color:var(--soft);font-size:14px;margin:6px 0 0}
+.warn{color:#b3203f;font-weight:700}
+.overlay{position:fixed;inset:0;background:rgba(58,42,87,.55);display:flex;align-items:center;justify-content:center;overflow:auto;z-index:20;
+padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.card{background:#fff;border-radius:30px;max-width:380px;width:100%;padding:16px 16px 18px;text-align:center;border:5px solid var(--gold);margin:auto;position:relative}
+.card .ribbon{font-family:var(--display);font-weight:800;color:#fff;background:var(--pink);display:inline-block;padding:4px 20px;border-radius:999px;font-size:18px}
+.card .pic{background:linear-gradient(180deg,#FFE6F1,#EAE0FF);border-radius:20px;margin:12px 0 10px;padding:8px}
+.card .pic svg{width:100%;max-height:340px;height:auto;display:block}
+.card .nm{font-family:var(--display);font-weight:800;font-size:24px;margin:0;overflow-wrap:anywhere}
+.card .slogan{font-family:var(--display);font-weight:800;font-size:22px;color:var(--pink);margin:4px 0 0}
+.card small{display:block;color:var(--soft);margin-top:8px}
+.card .acts{margin-top:14px}
+.pop{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.97)}50%{transform:scale(1.04) rotate(-1deg)}100%{transform:scale(1)}}
+.flame{animation:fl .6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center bottom}
+@keyframes fl{to{transform:scale(.85,1.12)}}
+@media(max-width:760px){.game{grid-template-columns:minmax(0,1fr)}.stagecol{position:static}.stage svg{max-height:340px}}
+@media(prefers-reduced-motion:reduce){.pop,.flame{animation:none}}
+
+.certbar{display:flex;gap:10px;max-width:900px;margin:0 auto 8px}
+.certbar .name{flex:1 1 140px;min-width:0}.certbar .btn{flex:0 0 auto}
+.cert{max-width:900px;margin:10px auto 0;background:#fff;border:10px double var(--gold);border-radius:18px;padding:22px 20px 18px;text-align:center;position:relative}
+.cert::before{content:"";position:absolute;inset:8px;border:2px solid var(--pink2);border-radius:8px;pointer-events:none}
+.cert .kick{font-weight:700;color:var(--soft);letter-spacing:.04em;margin:0}
+.cert h2{font-family:var(--display);font-weight:800;font-size:clamp(32px,7vw,62px);color:var(--pink);margin:2px 0 6px;line-height:1.2}
+.cert .to{margin:0;color:var(--soft);font-size:18px}
+.cert .who{font-family:var(--display);font-weight:800;font-size:clamp(26px,5vw,42px);margin:0;overflow-wrap:anywhere;border-bottom:3px dotted var(--gold);display:inline-block;padding:0 24px}
+.cert .why{max-width:560px;margin:10px auto 0;font-size:17px}
+.cert .pics{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:14px 0 6px}
+.cert .pics>div{flex:1 1 220px;max-width:300px;background:linear-gradient(180deg,#FFE6F1,#EAE0FF);border-radius:18px;padding:6px 6px 8px}
+.cert .pics svg{width:100%;height:auto;max-height:300px;display:block}
+.cert .pics b{display:block;font-size:15px;color:var(--ink)}
+.cert .foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;color:var(--soft);font-weight:700}
+@media print{@page{size:A4 landscape;margin:8mm}
+ body{background:#fff;padding:0}header,#sP,#sC,.certbar,.overlay{display:none!important}
+ .cert{border-width:8px;margin:0;max-width:none;padding:10px;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .cert .pics svg{max-height:210px}.cert .pics>div{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .cert h2{font-size:44px;margin:0}.cert .who{font-size:32px}.cert .why{font-size:15px;margin-top:4px}}
+@media(max-width:760px){.certbar{flex-wrap:wrap}.certbar .btn{flex:1 1 100%}}
+</style>
+<div class="wrap">
+<header><h1>أميرتي والكعك</h1>
+<div class="tabs" role="tablist"><button role="tab" id="tabP" aria-selected="true">الأميرة</button><button role="tab" id="tabC" aria-selected="false">صنع الكعك</button><button role="tab" id="tabT" aria-selected="false">شهادتي</button></div></header>
+
+<section id="sP" class="game">
+ <div class="stagecol"><div class="stage" id="pStage"><h2 id="pTitle"></h2><div id="pSvg"></div></div>
+ <div class="acts"><button class="btn alt" id="pRand">فاجئيني</button><button class="btn" id="pSave">احفظي تصميمي</button></div></div>
+ <div class="panel"><div class="cats" id="pCats" role="tablist"></div><div id="pOpts"></div></div>
+</section>
+
+<section id="sC" class="game" hidden>
+ <div class="stagecol"><div class="stage" id="cStage"><h2 id="cTitle"></h2><div id="cSvg"></div></div>
+ <div class="acts"><button class="btn alt" id="cRand">فاجئيني</button><button class="btn mint" id="cBake">اخبزي الكعكة</button><button class="btn" id="cSave">احفظي كعكتي</button></div></div>
+ <div class="panel"><div class="cats" id="cCats" role="tablist"></div><div id="cOpts"></div></div>
+</section>
+
+<section id="sT" hidden>
+ <div class="certbar"><input class="name" id="certName" maxlength="18" placeholder="اسم الطالبة"><input class="name" id="certTeacher" maxlength="24" placeholder="اسم المعلمة"><button class="btn" id="certPrint">اطبعي الشهادة</button></div>
+ <p class="hint certbar">إذا لم تفتح نافذة الطباعة من هذه الصفحة، افتحي نسخة الملف في المتصفح واطبعي منها، أو صوّري الشاشة.</p>
+ <div class="cert" id="cert"></div>
+</section>
+</div>
+
+<div class="overlay" id="ov" hidden><div class="card pop" id="cardBox"></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const PAL=['#F48FB1','#E0457B','#D32F2F','#FF7043','#FFB74D','#FFD54F','#C5E1A5','#66BB6A','#26A69A','#4DD0E1','#42A5F5','#5C6BC0','#9575CD','#CE93D8','#FFFFFF','#8D6E63'];
+const EYE=['#3b2a2a','#6D4C41','#1E88E5','#43A047','#8E24AA','#00ACC1'];
+let UID=0;
+const SKIN=['#FDE3D0','#F6D2B8','#EBB993','#D69A6F','#B97A52','#8D5A3B','#6B3F26'];
+const HAIR=['#2B1B17','#5B3A29','#8D5B3A','#C98F4E','#F2CB6B','#E8E0D0','#D32F2F','#E0457B','#9575CD','#42A5F5','#26A69A','#FF7043'];
+const ls=(k,v)=>{try{if(v===undefined){return JSON.parse(localStorage.getItem(k))}localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const P0={name:'',skin:SKIN[1],hair:HAIR[1],hairStyle:'long',dress:'ball',bodice:'#F48FB1',skirt:'#CE93D8',trim:'#FFD54F',shoeStyle:'flat',eye:'#3b2a2a',pat:'none',patC:'#FFFFFF',shoe:'#E0457B',crown:'tiara',crownC:'#FFD54F',bag:'purse',bagC:'#9575CD',acc:['necklace','earrings'],accC:'#FFD54F'};
+let P=Object.assign({},P0,ls('ap_princess')||{});
+let C0={name:'',type:'round',layers:2,cake:'#8D6E63',frost:'#F48FB1',fstyle:'drips',tops:['cherry','sprinkles'],plate:'#FFFFFF'};
+
+function princess(s){
+ const dk='#3b2a2a',o=[];
+ const gown=s.dress,hem=gown==='ball'?385:gown==='aline'?372:322;
+ const hw=gown==='ball'?112:gown==='aline'?82:62;
+ // back layer
+ if(s.acc.includes('wings'))o.push(`<g opacity=".6" fill="${s.accC}"><ellipse cx="95" cy="205" rx="48" ry="26" transform="rotate(-30 95 205)"/><ellipse cx="205" cy="205" rx="48" ry="26" transform="rotate(30 205 205)"/><ellipse cx="102" cy="250" rx="30" ry="18" transform="rotate(25 102 250)"/><ellipse cx="198" cy="250" rx="30" ry="18" transform="rotate(-25 198 250)"/></g>`);
+ if(s.acc.includes('cape'))o.push(`<path d="M120 176Q150 166 180 176L248 362Q150 392 52 362Z" fill="${s.accC}" opacity=".92"/><path d="M150 190L150 380" stroke="#fff" stroke-opacity=".25" stroke-width="3"/>`);
+ // back hair
+ const h=s.hair;
+ const hs={
+ long:`<path d="M96 100Q90 40 150 38Q210 40 204 100L216 305Q150 325 84 305Z" fill="${h}"/>`,
+ bob:`<path d="M96 100Q92 42 150 40Q208 42 204 100L210 165Q150 182 90 165Z" fill="${h}"/>`,
+ braids:`<path d="M98 100Q94 44 150 42Q206 44 202 100L198 140L102 140Z" fill="${h}"/>`+[0,1,2,3,4].map(i=>`<ellipse cx="90" cy="${150+i*25}" rx="${12-i}" ry="15" fill="${h}"/><ellipse cx="210" cy="${150+i*25}" rx="${12-i}" ry="15" fill="${h}"/>`).join('')+`<circle cx="90" cy="268" r="6" fill="${s.accC}"/><circle cx="210" cy="268" r="6" fill="${s.accC}"/>`,
+ bun:`<circle cx="150" cy="32" r="24" fill="${h}"/><path d="M98 100Q94 44 150 42Q206 44 202 100L200 140L100 140Z" fill="${h}"/>`,
+ curly:[...Array(14)].map((_,i)=>{const a=i/14*6.283;return `<circle cx="${150+Math.cos(a)*62}" cy="${100+Math.sin(a)*64}" r="24" fill="${h}"/>`}).join('')+`<circle cx="86" cy="170" r="24" fill="${h}"/><circle cx="214" cy="170" r="24" fill="${h}"/><circle cx="92" cy="205" r="20" fill="${h}"/><circle cx="208" cy="205" r="20" fill="${h}"/>`
+ };
+ o.push(hs[s.hairStyle]||hs.long);
+ // legs
+ o.push(`<rect x="134" y="290" width="13" height="120" rx="6" fill="${s.skin}"/><rect x="153" y="290" width="13" height="120" rx="6" fill="${s.skin}"/>`);
+ // shoes
+ const sh=s.shoe,y=412,st=s.shoeStyle;
+ [129,171].forEach(x=>{const L=x<150;
+  if(st==='boots')o.push(`<rect x="${x-9}" y="${y-30}" width="18" height="38" rx="6" fill="${sh}"/><ellipse cx="${x+(L?-4:4)}" cy="${y+8}" rx="16" ry="8" fill="${sh}"/><rect x="${x-10}" y="${y-32}" width="20" height="6" rx="3" fill="#fff" opacity=".6"/>`);
+  else if(st==='heels')o.push(`<ellipse cx="${x}" cy="${y+2}" rx="15" ry="7" fill="${sh}"/><rect x="${x+(L?-12:8)}" y="${y+4}" width="5" height="12" fill="${sh}"/><circle cx="${x}" cy="${y-2}" r="3" fill="#fff" opacity=".8"/>`);
+  else if(st==='sneakers')o.push(`<ellipse cx="${x}" cy="${y+6}" rx="19" ry="9" fill="#fff" stroke="#00000022"/><path d="M${x-16} ${y+5}Q${x-2} ${y-14} ${x+17} ${y+5}Z" fill="${sh}"/><path d="M${x-5} ${y-3}h10M${x-4} ${y+1}h9" stroke="#fff" stroke-width="1.6"/>`);
+  else if(st==='ballet')o.push(`<ellipse cx="${x}" cy="${y+3}" rx="15" ry="8" fill="${sh}"/><path d="M${x-7} ${y-34}L${x+7} ${y}M${x+7} ${y-34}L${x-7} ${y}" stroke="${sh}" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="${x}" cy="${y-1}" r="3" fill="#fff" opacity=".8"/>`);
+  else if(st==='mary')o.push(`<ellipse cx="${x}" cy="${y+4}" rx="17" ry="9" fill="${sh}"/><rect x="${x-12}" y="${y-6}" width="24" height="5" rx="2.5" fill="${sh}"/><circle cx="${x}" cy="${y-3.5}" r="3" fill="#fff"/>`);
+  else if(st==='crystal')o.push(`<ellipse cx="${x}" cy="${y+4}" rx="17" ry="9" fill="#BFE9FF" fill-opacity=".8" stroke="#fff" stroke-width="2"/><rect x="${x+(L?-12:8)}" y="${y+8}" width="4" height="9" fill="#BFE9FF"/><polygon points="${x},${y-6} ${x+2},${y} ${x+8},${y} ${x+3},${y+3} ${x+5},${y+9} ${x},${y+5} ${x-5},${y+9} ${x-3},${y+3} ${x-8},${y} ${x-2},${y}" fill="#fff"/>`);
+  else if(st==='sandals')o.push(`<ellipse cx="${x}" cy="${y+8}" rx="17" ry="5" fill="${sh}"/><ellipse cx="${x}" cy="${y+2}" rx="14" ry="6" fill="${s.skin}"/><path d="M${x-12} ${y+4}L${x} ${y-4}L${x+12} ${y+4}M${x-8} ${y+6}L${x+8} ${y-2}" stroke="${sh}" stroke-width="3" fill="none" stroke-linecap="round"/>`);
+  else o.push(`<ellipse cx="${x}" cy="${y+4}" rx="17" ry="9" fill="${sh}"/><circle cx="${x}" cy="${y}" r="3.5" fill="#fff" opacity=".85"/>`);
+ });
+ // neck+body
+ o.push(`<rect x="141" y="150" width="18" height="30" rx="6" fill="${s.skin}"/>`);
+ // skirt
+ const sk=s.skirt,tr=s.trim;
+ o.push(`<path d="M120 232L180 232Q${150+hw*.8} ${hem-80} ${150+hw} ${hem}Q150 ${hem+22} ${150-hw} ${hem}Q${150-hw*.8} ${hem-80} 120 232Z" fill="${sk}"/>`);
+ o.push(`<path d="M${150-hw} ${hem}Q150 ${hem+22} ${150+hw} ${hem}" fill="none" stroke="${tr}" stroke-width="8" stroke-linecap="round"/>`);
+ o.push(`<path d="M150 240Q142 ${hem-60} 132 ${hem+8}M150 240Q158 ${hem-60} 168 ${hem+8}" stroke="#fff" stroke-opacity=".25" stroke-width="3" fill="none"/>`);
+ if(s.pat!=='none'){const id='sk'+(++UID),pc=s.patC,g=[];
+  for(let yy=250;yy<hem+10;yy+=24)for(let xx=40;xx<262;xx+=24){const cx=xx+((yy/24|0)%2)*12;
+   if(s.pat==='dots')g.push(`<circle cx="${cx}" cy="${yy}" r="4.5" fill="${pc}" opacity=".85"/>`);
+   if(s.pat==='hearts')g.push(`<path transform="translate(${cx} ${yy})" d="M0 5C-9 -1 -5 -8 0 -3C5 -8 9 -1 0 5Z" fill="${pc}" opacity=".85"/>`);
+   if(s.pat==='stars')g.push(`<polygon transform="translate(${cx} ${yy}) scale(.55)" points="0,-9 3,-3 9,-3 4,2 6,8 0,4 -6,8 -4,2 -9,-3 -3,-3" fill="${pc}" opacity=".9"/>`);}
+  if(s.pat==='stripes')for(let xx=40;xx<262;xx+=22)g.push(`<rect x="${xx}" y="230" width="9" height="${hem}" fill="${pc}" opacity=".5"/>`);
+  o.push(`<clipPath id="${id}"><path d="M120 232L180 232Q${150+hw*.8} ${hem-80} ${150+hw} ${hem}Q150 ${hem+22} ${150-hw} ${hem}Q${150-hw*.8} ${hem-80} 120 232Z"/></clipPath><g clip-path="url(#${id})">${g.join('')}</g>`);}
+ // bodice
+ o.push(`<path d="M120 172Q150 186 180 172L186 238L114 238Z" fill="${s.bodice}"/><rect x="113" y="230" width="74" height="10" rx="4" fill="${tr}"/><circle cx="150" cy="235" r="5" fill="#fff" opacity=".85"/>`);
+ // arms
+ o.push(`<path d="M113 190Q92 225 106 262M187 190Q208 225 194 262" fill="none" stroke="${s.skin}" stroke-width="12" stroke-linecap="round"/><circle cx="106" cy="264" r="8" fill="${s.skin}"/><circle cx="194" cy="264" r="8" fill="${s.skin}"/>`);
+ o.push(`<circle cx="116" cy="184" r="16" fill="${s.bodice}"/><circle cx="184" cy="184" r="16" fill="${s.bodice}"/><circle cx="116" cy="184" r="16" fill="none" stroke="${tr}" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round"/><circle cx="184" cy="184" r="16" fill="none" stroke="${tr}" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round"/>`);
+ // bag
+ const bc=s.bagC,bg=s.bag;
+ if(bg==='backpack')o.push(`<rect x="188" y="176" width="34" height="52" rx="14" fill="${bc}"/><rect x="195" y="204" width="20" height="15" rx="5" fill="#fff" opacity=".3"/><path d="M178 176Q190 178 192 192" stroke="${bc}" stroke-width="6" fill="none" stroke-linecap="round"/>`);
+ if(bg==='cross')o.push(`<path d="M182 176L122 250" stroke="${bc}" stroke-width="4"/><rect x="104" y="246" width="34" height="24" rx="6" fill="${bc}"/><path d="M104 254Q121 262 138 254" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none"/><circle cx="121" cy="259" r="3" fill="#fff" opacity=".85"/>`);
+ if(bg==='purse'||bg==='heart'||bg==='star')o.push(`<path d="M182 176Q215 215 198 262" fill="none" stroke="${bc}" stroke-width="3"/>`);
+ if(bg==='purse')o.push(`<path d="M186 262Q198 244 212 262" fill="none" stroke="${bc}" stroke-width="3"/><rect x="184" y="260" width="34" height="26" rx="6" fill="${bc}"/><circle cx="201" cy="272" r="4" fill="#fff" opacity=".85"/>`);
+ if(bg==='heart')o.push(`<path d="M201 292C180 276 184 258 194 258C198 258 201 262 201 264C201 262 204 258 208 258C218 258 222 276 201 292Z" fill="${bc}"/><circle cx="195" cy="266" r="2.5" fill="#fff" opacity=".8"/>`);
+ if(bg==='star')o.push(`<polygon transform="translate(201 278) scale(1.5)" points="0,-12 3.5,-4 12,-4 5.5,2 8,10 0,5.5 -8,10 -5.5,2 -12,-4 -3.5,-4" fill="${bc}" stroke="#fff" stroke-width="1.2"/>`);
+ if(bg==='basket')o.push(`<path d="M188 262Q201 240 214 262" fill="none" stroke="${bc}" stroke-width="3"/><path d="M182 262H220L214 288H188Z" fill="${bc}"/><path d="M186 270H216M188 279H214" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><circle cx="196" cy="258" r="5" fill="#E0457B"/><circle cx="206" cy="256" r="5" fill="#FFD54F"/>`);
+ if(bg==='case')o.push(`<path d="M196 270V262H212V270" stroke="${bc}" stroke-width="3" fill="none"/><rect x="184" y="268" width="40" height="32" rx="6" fill="${bc}"/><path d="M192 268V300M216 268V300" stroke="#fff" stroke-opacity=".4" stroke-width="3"/><circle cx="204" cy="284" r="3.5" fill="#fff" opacity=".85"/>`);
+ // wand
+ if(s.acc.includes('wand')){const x=106,yy=264;o.push(`<line x1="${x}" y1="${yy}" x2="72" y2="214" stroke="#8D6E63" stroke-width="4" stroke-linecap="round"/><polygon points="68,190 72.5,203 86,203 75,211 79,224 68,216 57,224 61,211 50,203 63.5,203" fill="${s.accC}" stroke="#fff" stroke-width="1.5"/><circle cx="106" cy="264" r="8" fill="${s.skin}"/>`)}
+ // neck jewel
+ if(s.acc.includes('necklace'))o.push(`<path d="M132 168Q150 192 168 168" fill="none" stroke="${s.accC}" stroke-width="3.5"/><circle cx="150" cy="188" r="6" fill="${s.accC}" stroke="#fff" stroke-width="1.5"/>`);
+ // head
+ o.push(`<ellipse cx="102" cy="116" rx="8" ry="11" fill="${s.skin}"/><ellipse cx="198" cy="116" rx="8" ry="11" fill="${s.skin}"/><ellipse cx="150" cy="110" rx="49" ry="53" fill="${s.skin}"/>`);
+ if(s.acc.includes('earrings'))o.push(`<circle cx="101" cy="132" r="6" fill="${s.accC}" stroke="#fff" stroke-width="1.5"/><circle cx="199" cy="132" r="6" fill="${s.accC}" stroke="#fff" stroke-width="1.5"/>`);
+ // face
+ o.push(`<ellipse cx="132" cy="118" rx="6.5" ry="9" fill="${s.eye||dk}"/><ellipse cx="168" cy="118" rx="6.5" ry="9" fill="${s.eye||dk}"/><circle cx="132" cy="119" r="3.4" fill="#1b1212"/><circle cx="168" cy="119" r="3.4" fill="#1b1212"/><circle cx="134" cy="114" r="2.6" fill="#fff"/><circle cx="170" cy="114" r="2.6" fill="#fff"/><circle cx="130" cy="121" r="1.4" fill="#fff"/><circle cx="166" cy="121" r="1.4" fill="#fff"/>`);
+ o.push(`<path d="M123 106Q131 100 139 105M161 105Q169 100 177 106" stroke="${dk}" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="117" cy="136" r="9" fill="#FF8FA8" opacity=".5"/><circle cx="183" cy="136" r="9" fill="#FF8FA8" opacity=".5"/><path d="M149 132Q150 134 151 132" stroke="#00000033" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M139 143Q150 156 161 143Q150 148 139 143Z" fill="#D9436A" stroke="#C2365B" stroke-width="2" stroke-linejoin="round"/>`);
+ if(s.acc.includes('glasses'))o.push(`<circle cx="132" cy="118" r="14" fill="#fff" fill-opacity=".18" stroke="${s.accC}" stroke-width="3"/><circle cx="168" cy="118" r="14" fill="#fff" fill-opacity=".18" stroke="${s.accC}" stroke-width="3"/><path d="M146 116Q150 112 154 116M118 112L104 108M182 112L196 108" stroke="${s.accC}" stroke-width="3" fill="none"/>`);
+ if(s.acc.includes('stickers'))o.push(`<polygon transform="translate(183 128) scale(.6)" points="0,-9 3,-3 9,-3 4,2 6,8 0,4 -6,8 -4,2 -9,-3 -3,-3" fill="${s.accC}"/><polygon transform="translate(120 128) scale(.5)" points="0,-9 3,-3 9,-3 4,2 6,8 0,4 -6,8 -4,2 -9,-3 -3,-3" fill="${s.accC}"/>`);
+ if(s.acc.includes('bracelet'))o.push(`<ellipse cx="106" cy="254" rx="8" ry="3.4" fill="none" stroke="${s.accC}" stroke-width="3"/><ellipse cx="194" cy="254" rx="8" ry="3.4" fill="none" stroke="${s.accC}" stroke-width="3"/>`);
+ if(s.acc.includes('pet'))o.push(`<g transform="translate(262 402)"><path d="M-14 6Q-34 -4 -26 -22" stroke="${s.accC}" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="0" cy="4" rx="17" ry="12" fill="${s.accC}"/><circle cx="2" cy="-12" r="11" fill="${s.accC}"/><polygon points="-7,-20 -6,-32 1,-22" fill="${s.accC}"/><polygon points="11,-20 10,-32 3,-22" fill="${s.accC}"/><circle cx="-2" cy="-13" r="1.8" fill="#222"/><circle cx="7" cy="-13" r="1.8" fill="#222"/><path d="M0 -8Q2.5 -5 5 -8" stroke="#222" stroke-width="1.3" fill="none"/></g>`);
+ // bangs
+ o.push(`<path d="M99 108Q96 52 150 50Q204 52 201 108Q188 78 160 74Q136 88 116 82Q104 90 99 108Z" fill="${h}"/>`);
+ // crown
+ const cc=s.crownC;
+ if(s.crown==='tiara')o.push(`<path d="M114 66L122 44L136 58L150 36L164 58L178 44L186 66Q150 76 114 66Z" fill="${cc}" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="150" cy="56" r="5" fill="#E0457B" stroke="#fff" stroke-width="1.5"/><circle cx="150" cy="30" r="4" fill="#fff"/>`);
+ if(s.crown==='queen')o.push(`<path d="M110 70L108 28L129 48L150 18L171 48L192 28L190 70Q150 80 110 70Z" fill="${cc}" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="108" cy="26" r="5" fill="#fff"/><circle cx="150" cy="16" r="5.5" fill="#fff"/><circle cx="192" cy="26" r="5" fill="#fff"/><circle cx="150" cy="58" r="6" fill="#E0457B" stroke="#fff" stroke-width="1.5"/><circle cx="128" cy="62" r="4" fill="#42A5F5"/><circle cx="172" cy="62" r="4" fill="#42A5F5"/>`);
+ if(s.crown==='flowers')o.push([108,129,150,171,192].map((x,i)=>{const y=[78,62,56,62,78][i];return `<g transform="translate(${x} ${y})">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-7" rx="5" ry="7" fill="${cc}" transform="rotate(${a})"/>`).join('')}<circle r="4" fill="#fff"/></g>`}).join('')+`<path d="M104 80Q150 50 196 80" fill="none" stroke="#66BB6A" stroke-width="3" opacity=".7"/>`);
+ if(s.crown==='stars')o.push(`<path d="M104 78Q150 44 196 78" fill="none" stroke="${cc}" stroke-width="5" stroke-linecap="round"/>`+[[122,56],[150,44],[178,56]].map(([x,y])=>`<polygon transform="translate(${x} ${y}) scale(.9)" points="0,-13 4,-4 13,-4 6,2 8,11 0,6 -8,11 -6,2 -13,-4 -4,-4" fill="${cc}" stroke="#fff" stroke-width="1.5"/>`).join(''));
+ if(s.acc.includes('clip'))o.push(`<g transform="translate(116 76)"><ellipse cx="-7" cy="-3" rx="7" ry="5" fill="${s.accC}" transform="rotate(-25)"/><ellipse cx="7" cy="-3" rx="7" ry="5" fill="${s.accC}" transform="rotate(25)"/><ellipse cx="-5" cy="4" rx="5" ry="3.5" fill="${s.accC}" opacity=".8"/><ellipse cx="5" cy="4" rx="5" ry="3.5" fill="${s.accC}" opacity=".8"/><rect x="-1" y="-6" width="2" height="13" rx="1" fill="#fff"/></g>`);
+ // hair bow
+ if(s.acc.includes('bow'))o.push(`<g transform="translate(192 70) rotate(15)"><path d="M0 0L-24 -14L-24 14Z M0 0L24 -14L24 14Z" fill="${s.accC}" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle r="5" fill="#fff"/></g>`);
+ return `<svg viewBox="0 0 300 440" role="img" aria-label="أميرة" xmlns="http://www.w3.org/2000/svg">${o.join('')}</svg>`;
+}
+let C=Object.assign({},C0,ls('ap_cake')||{});
+const SPK=['#E0457B','#42A5F5','#FFD54F','#66BB6A','#fff','#9575CD'];
+function cakeRound(s){
+ const o=[],n=s.layers,H=54,base=240;
+ o.push(`<ellipse cx="160" cy="258" rx="142" ry="22" fill="#00000018"/><ellipse cx="160" cy="246" rx="142" ry="22" fill="${s.plate}" stroke="#00000022" stroke-width="2"/><ellipse cx="160" cy="244" rx="112" ry="14" fill="#00000010"/>`);
+ let topY=base,topW=0;
+ for(let i=0;i<n;i++){
+  const w=216-i*44,x=160-w/2,y=base-(i+1)*H;topY=y;topW=w;
+  o.push(`<rect x="${x}" y="${y}" width="${w}" height="${H}" rx="8" fill="${s.cake}"/><rect x="${x}" y="${y}" width="${w}" height="${H}" rx="8" fill="url(#shade)"/>`);
+  const f=s.frost;
+  if(s.fstyle==='drips'){o.push(`<rect x="${x-3}" y="${y-4}" width="${w+6}" height="16" rx="8" fill="${f}"/>`);
+   for(let k=0;k<7;k++){const dx=x+10+k*(w-30)/6,dh=14+((k*7+i*3)%4)*7;o.push(`<rect x="${dx}" y="${y+4}" width="12" height="${dh}" rx="6" fill="${f}"/>`)}}
+  else if(s.fstyle==='scallop'){o.push(`<rect x="${x-3}" y="${y-4}" width="${w+6}" height="12" fill="${f}"/>`);const m=Math.round(w/22);for(let k=0;k<m;k++)o.push(`<circle cx="${x+(k+.5)*w/m}" cy="${y+8}" r="${w/m/2+1}" fill="${f}"/>`)}
+  else {o.push(`<rect x="${x-3}" y="${y-4}" width="${w+6}" height="18" rx="9" fill="${f}"/>`);for(let k=0;k<Math.round(w/24);k++)o.push(`<circle cx="${x+10+k*24}" cy="${y+5}" r="3.5" fill="#fff" opacity=".85"/>`)}
+ }
+ o.push(`<ellipse cx="160" cy="${topY-2}" rx="${topW/2+3}" ry="12" fill="${s.frost}"/><ellipse cx="160" cy="${topY-4}" rx="${topW/2-10}" ry="7" fill="#fff" opacity=".25"/>`);
+ o.push(...toppings(s,topY-4,topW));
+ return wrap(o);
+}
+
+
+const SHADE='<defs><linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".12"/><stop offset=".35" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient></defs>';
+const wrap=o=>`<svg viewBox="0 0 320 290" role="img" aria-label="كعكة" xmlns="http://www.w3.org/2000/svg">${SHADE}${o.join('')}</svg>`;
+const plate=s=>`<ellipse cx="160" cy="258" rx="142" ry="22" fill="#00000018"/><ellipse cx="160" cy="246" rx="142" ry="22" fill="${s.plate}" stroke="#00000022" stroke-width="2"/><ellipse cx="160" cy="244" rx="112" ry="14" fill="#00000010"/>`;
+function toppings(s,ty,topW){const o=[],t=s.tops;
+  if(t.includes('sprinkles'))for(let k=0;k<26;k++){const a=k*2.4,r=(k%5)/5,px=160+Math.cos(a)*(topW/2-16)*r,py=ty+Math.sin(a)*6*r+1;o.push(`<rect x="${px-4}" y="${py-1.5}" width="8" height="3" rx="1.5" fill="${SPK[k%6]}" transform="rotate(${(k*47)%180} ${px} ${py})"/>`)}
+ if(t.includes('stars'))[[-.6,0],[.55,.1],[-.2,-.1],[.2,.18]].forEach(([fx,fy])=>{o.push(`<polygon transform="translate(${160+fx*topW/2} ${ty+fy*8-4}) scale(.8)" points="0,-10 3,-3 10,-3 5,2 6,9 0,5 -6,9 -5,2 -10,-3 -3,-3" fill="#FFD54F" stroke="#fff" stroke-width="1.4"/>`)});
+ if(t.includes('strawberry'))[-1,0,1].forEach(k=>{const x=160+k*(topW/4),y=ty-6;o.push(`<path d="M${x-10} ${y-6}Q${x} ${y+16} ${x+10} ${y-6}Q${x} ${y-12} ${x-10} ${y-6}Z" fill="#E53935"/><path d="M${x-8} ${y-7}L${x} ${y-14}L${x+8} ${y-7}L${x} ${y-9}Z" fill="#43A047"/><circle cx="${x-3}" cy="${y}" r="1" fill="#FFE0B2"/><circle cx="${x+3}" cy="${y+2}" r="1" fill="#FFE0B2"/>`)});
+ if(t.includes('cherry'))o.push(`<path d="M160 ${ty-8}Q166 ${ty-30} 176 ${ty-38}" stroke="#2E7D32" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="160" cy="${ty-10}" r="11" fill="#C62828"/><circle cx="156" cy="${ty-14}" r="3" fill="#fff" opacity=".7"/>`);
+ if(t.includes('flowers'))[-.62,.62].forEach(fx=>{const x=160+fx*topW/2,y=ty;o.push(`<g transform="translate(${x} ${y})">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-6" rx="4.5" ry="6.5" fill="#fff" transform="rotate(${a})"/>`).join('')}<circle r="3.5" fill="#FFB300"/></g>`)});
+ if(t.includes('candles'))[-1,0,1].forEach((k,i)=>{const x=160+k*30,top=ty-34-(i%2)*4;o.push(`<rect x="${x-4}" y="${top}" width="8" height="${ty-top+2}" rx="2" fill="${['#42A5F5','#FFD54F','#66BB6A'][i]}"/><rect x="${x-4}" y="${top+6}" width="8" height="3" fill="#fff" opacity=".7"/><path class="flame" d="M${x} ${top-14}Q${x+7} ${top-5} ${x} ${top-1}Q${x-7} ${top-5} ${x} ${top-14}Z" fill="#FF9800"/>`)});
+ return o}
+function cupcake(s){const o=[plate(s)];
+ o.push(`<path d="M104 190L216 190L200 242L120 242Z" fill="${s.cake}"/><path d="M104 190L216 190L200 242L120 242Z" fill="url(#shade)"/>`);
+ for(let k=0;k<6;k++)o.push(`<path d="M${122+k*15} 190L${126+k*13} 242" stroke="#fff" stroke-opacity=".3" stroke-width="3"/>`);
+ const f=s.frost;
+ if(s.fstyle==='dots'){o.push(`<ellipse cx="160" cy="188" rx="64" ry="16" fill="${f}"/><ellipse cx="160" cy="164" rx="50" ry="16" fill="${f}"/><circle cx="160" cy="140" r="26" fill="${f}"/>`);for(let k=0;k<8;k++)o.push(`<circle cx="${122+k*10}" cy="${186+(k%2)*6}" r="3" fill="#fff" opacity=".7"/>`)}
+ else if(s.fstyle==='scallop')o.push(`<ellipse cx="160" cy="190" rx="68" ry="15" fill="${f}"/><ellipse cx="160" cy="164" rx="52" ry="15" fill="${f}"/><ellipse cx="160" cy="140" rx="34" ry="14" fill="${f}"/><circle cx="160" cy="124" r="14" fill="${f}"/>`+[0,1,2,3,4].map(k=>`<circle cx="${112+k*24}" cy="196" r="12" fill="${f}"/>`).join(''));
+ else o.push(`<ellipse cx="160" cy="190" rx="66" ry="16" fill="${f}"/><ellipse cx="160" cy="166" rx="52" ry="16" fill="${f}"/><ellipse cx="160" cy="142" rx="38" ry="15" fill="${f}"/><path d="M146 134Q160 96 174 134Z" fill="${f}"/><path d="M120 190Q160 200 200 190M128 166Q160 175 192 166" stroke="#fff" stroke-opacity=".3" stroke-width="3" fill="none"/>`);
+ o.push(...toppings(s,120,60));return wrap(o)}
+function donut(s){const o=[plate(s)];
+ o.push(`<ellipse cx="160" cy="205" rx="118" ry="48" fill="${s.cake}"/><ellipse cx="160" cy="205" rx="118" ry="48" fill="url(#shade)"/>`);
+ const f=s.frost;
+ if(s.fstyle==='scallop'){o.push(`<ellipse cx="160" cy="196" rx="104" ry="40" fill="${f}"/>`);for(let k=0;k<16;k++){const a=k/16*6.283;o.push(`<circle cx="${160+Math.cos(a)*104}" cy="${196+Math.sin(a)*40}" r="9" fill="${f}"/>`)}}
+ else o.push(`<path d="M56 198Q56 160 160 158Q264 160 264 198Q260 222 236 214Q226 232 204 218Q190 238 168 222Q150 238 130 220Q108 234 96 216Q66 226 56 198Z" fill="${f}"/>`);
+ o.push(`<ellipse cx="160" cy="196" rx="36" ry="15" fill="${s.plate}"/><ellipse cx="160" cy="198" rx="36" ry="15" fill="#00000020"/><ellipse cx="160" cy="195" rx="34" ry="13" fill="${s.plate}"/>`);
+ if(s.fstyle==='dots')for(let k=0;k<12;k++){const a=k/12*6.283;o.push(`<circle cx="${160+Math.cos(a)*74}" cy="${190+Math.sin(a)*26}" r="3.2" fill="#fff" opacity=".8"/>`)}
+ o.push(`<g transform="translate(72 -4)">`+toppings(s,178,70).join('')+`</g>`);return wrap(o)}
+function cookie(s){const o=[plate(s)];
+ o.push(`<ellipse cx="160" cy="214" rx="116" ry="34" fill="${s.cake}"/><ellipse cx="160" cy="204" rx="116" ry="34" fill="${s.cake}"/><ellipse cx="160" cy="204" rx="116" ry="34" fill="url(#shade)"/><ellipse cx="160" cy="204" rx="104" ry="28" fill="#fff" opacity=".1"/>`);
+ for(let k=0;k<11;k++){const a=k*2.2;o.push(`<ellipse cx="${160+Math.cos(a)*(30+k*6.5)}" cy="${204+Math.sin(a)*(8+k*1.6)}" rx="8" ry="5" fill="#4E342E" opacity=".85"/>`)}
+ const f=s.frost;
+ if(s.fstyle==='scallop')o.push(`<ellipse cx="160" cy="200" rx="70" ry="20" fill="${f}"/>`+[0,1,2,3,4,5,6,7].map(k=>`<circle cx="${160+Math.cos(k*.785)*70}" cy="${200+Math.sin(k*.785)*20}" r="8" fill="${f}"/>`).join(''));
+ else if(s.fstyle==='dots')[-60,-30,0,30,60].forEach((dx,i)=>o.push(`<circle cx="${160+dx}" cy="${200+(i%2)*10-5}" r="12" fill="${f}"/>`));
+ else o.push(`<path d="M92 200Q96 178 160 176Q224 178 228 200Q220 222 196 214Q180 230 160 216Q140 230 124 214Q100 222 92 200Z" fill="${f}"/>`);
+ o.push(...toppings(s,190,110));return wrap(o)}
+function slice(s){const o=[plate(s)],n=s.layers,H=48,base=238,x0=64,x1=216,dx=54,dy=-26;let top=base;
+ for(let i=0;i<n;i++){const y=base-(i+1)*H;top=y;
+  o.push(`<rect x="${x0}" y="${y}" width="${x1-x0}" height="${H}" fill="${s.cake}"/><rect x="${x0}" y="${y}" width="${x1-x0}" height="${H}" fill="url(#shade)"/><polygon points="${x1},${y} ${x1+dx},${y+dy} ${x1+dx},${y+dy+H} ${x1},${y+H}" fill="${s.cake}"/><polygon points="${x1},${y} ${x1+dx},${y+dy} ${x1+dx},${y+dy+H} ${x1},${y+H}" fill="#000" opacity=".16"/>`);
+  if(i>0||n===1)o.push(`<rect x="${x0}" y="${y+H-5}" width="${x1-x0}" height="9" fill="${s.frost}" opacity=".95"/>`)}
+ for(let i=1;i<n;i++){const y=base-i*H;o.push(`<rect x="${x0}" y="${y-5}" width="${x1-x0}" height="10" fill="${s.frost}"/><polygon points="${x1},${y-5} ${x1+dx},${y-5+dy} ${x1+dx},${y+5+dy} ${x1},${y+5}" fill="${s.frost}" opacity=".8"/>`)}
+ o.push(`<polygon points="${x0-3},${top} ${x1},${top} ${x1+dx},${top+dy} ${x0-3+dx},${top+dy}" fill="${s.frost}"/><rect x="${x0-3}" y="${top-4}" width="${x1-x0+3}" height="12" fill="${s.frost}"/><polygon points="${x1},${top-4} ${x1+dx},${top+dy-4} ${x1+dx},${top+dy+8} ${x1},${top+8}" fill="${s.frost}" opacity=".85"/>`);
+ if(s.fstyle==='drips')for(let k=0;k<6;k++)o.push(`<rect x="${x0+6+k*26}" y="${top+4}" width="11" height="${14+(k%3)*8}" rx="5.5" fill="${s.frost}"/>`);
+ if(s.fstyle==='dots')for(let k=0;k<6;k++)o.push(`<circle cx="${x0+14+k*26}" cy="${top+3}" r="3.5" fill="#fff" opacity=".85"/>`);
+ o.push(`<g transform="translate(28 0)">`+toppings(s,top-10,120).join('')+`</g>`);return wrap(o)}
+const CT={round:'كعكة',cupcake:'كب كيك',donut:'دونات',cookie:'كوكيز',slice:'قطعة كعك'};
+function cake(s){return ({cupcake,donut,cookie,slice}[s.type]||cakeRound)(s)}
+
+/* ---------- UI builders ---------- */
+function sw(st,key,arr,render,label){
+ return `<div class="sw">${arr.map(c=>`<button type="button" style="background:${c}" aria-label="${label||'لون'} ${c}" aria-pressed="${st[key]===c}" data-k="${key}" data-v="${c}"></button>`).join('')}</div>`;
+}
+function ch(st,key,list){return `<div class="ch">${list.map(([v,l])=>`<button type="button" aria-pressed="${st[key]===v}" data-k="${key}" data-v="${v}">${l}</button>`).join('')}</div>`}
+function mu(st,key,list){return `<div class="ch">${list.map(([v,l])=>`<button type="button" aria-pressed="${st[key].includes(v)}" data-m="${key}" data-v="${v}">${l}</button>`).join('')}</div>`}
+const G=(t,h)=>`<div class="grp"><h3>${t}</h3>${h}</div>`;
+
+const PCATS=[
+ ['name','الاسم',()=>G('اكتبي اسمك',`<input class="name" maxlength="18" placeholder="اسمك هنا" value="${esc(P.name)}" autocomplete="off"><p class="hint">سيظهر اسمك فوق الأميرة بعد كلمة «أميرتي».</p>`)],
+ ['skin','الوجه',()=>G('لون البشرة',sw(P,'skin',SKIN))+G('لون العيون',sw(P,'eye',EYE))],
+ ['hair','الشعر',()=>G('لون الشعر',sw(P,'hair',HAIR))+G('التسريحة',ch(P,'hairStyle',[['long','طويل ناعم'],['bob','قصير'],['braids','ضفيرتان'],['bun','كعكة'],['curly','مجعّد']]))],
+ ['dress','الفستان',()=>G('شكل الفستان',ch(P,'dress',[['ball','منفوش كبير'],['aline','واسع'],['short','قصير']]))+G('لون الجزء العلوي',sw(P,'bodice',PAL))+G('لون التنورة',sw(P,'skirt',PAL))+G('لون الحواف والحزام',sw(P,'trim',PAL))+G('نقشة التنورة',ch(P,'pat',[['none','سادة'],['dots','نقاط'],['stripes','خطوط'],['hearts','قلوب'],['stars','نجوم']]))+(P.pat!=='none'?G('لون النقشة',sw(P,'patC',PAL)):'')],
+ ['shoe','الحذاء',()=>G('نوع الحذاء',ch(P,'shoeStyle',[['flat','عادي'],['heels','كعب عالي'],['boots','بوت'],['sneakers','رياضي'],['ballet','باليه'],['mary','حذاء بحزام'],['crystal','حذاء كريستال'],['sandals','صندل']]))+G('لون الحذاء',sw(P,'shoe',PAL))],
+ ['crown','التاج',()=>G('نوع التاج',ch(P,'crown',[['tiara','تاج صغير'],['queen','تاج ملكي'],['flowers','أزهار'],['stars','نجوم'],['none','بدون']]))+G('لون التاج',sw(P,'crownC',PAL))],
+ ['bag','الحقيبة',()=>G('نوع الحقيبة',ch(P,'bag',[['purse','حقيبة يد'],['heart','قلب'],['star','نجمة'],['basket','سلة ورود'],['backpack','حقيبة ظهر'],['cross','حقيبة جانبية'],['case','حقيبة سفر'],['none','بدون']]))+G('لون الحقيبة',sw(P,'bagC',PAL))],
+ ['acc','إكسسوارات',()=>G('اختاري ما تحبين',mu(P,'acc',[['necklace','عقد'],['earrings','أقراط'],['bow','فيونكة'],['clip','فراشة للشعر'],['glasses','نظارة'],['bracelet','أساور'],['stickers','نجوم على الخد'],['wand','عصا سحرية'],['wings','أجنحة'],['cape','عباءة ملكية'],['pet','قطتي الصغيرة']]))+G('لون الإكسسوارات',sw(P,'accC',PAL))]
+];
+const CCATS=[
+ ['name','الاسم',()=>G('اسم الخبّازة',`<input class="name" maxlength="18" placeholder="اسمك هنا" value="${esc(C.name)}" autocomplete="off">`)],
+ ['type','النوع',()=>G('اختاري نوع الكعك',ch(C,'type',[['round','كعكة طبقات'],['cupcake','كب كيك'],['donut','دونات'],['cookie','كوكيز'],['slice','قطعة كعك']]))+((C.type==='round'||C.type==='slice')?G('عدد الطبقات',ch(C,'layers',[[1,'طبقة'],[2,'طبقتان'],[3,'ثلاث طبقات']])):'')],
+ ['base','الكعكة',()=>G('لون الكعكة (الإسفنج أو الكوب)',sw(C,'cake',['#8D6E63','#5D4037','#FFE0B2','#FFCC80','#F8BBD0','#E1BEE7','#C5E1A5','#B3E5FC','#EF5350','#FFF59D']))],
+ ['frost','الكريمة',()=>G('لون الكريمة',sw(C,'frost',PAL))+G('شكل الكريمة',ch(C,'fstyle',[['drips','سائلة'],['scallop','أمواج'],['dots','نقاط']]))],
+ ['tops','التزيين',()=>G('اختاري الزينة',mu(C,'tops',[['cherry','كرزة'],['strawberry','فراولة'],['sprinkles','سكاكر ملونة'],['stars','نجوم'],['flowers','ورود'],['candles','شموع']]))],
+ ['plate','الصحن',()=>G('لون الصحن',sw(C,'plate',PAL))]
+];
+function makeGame(o){
+ let cur=0;
+ const cats=$(o.cats),opts=$(o.opts);
+ function draw(){
+  $(o.svg).innerHTML=o.svg_fn(o.st());
+  $(o.title).textContent=o.title_fn(o.st());
+ }
+ function drawCats(){cats.innerHTML=o.list.map((c,i)=>`<button type="button" role="tab" aria-selected="${i===cur}" data-i="${i}">${c[1]}</button>`).join('')}
+ function drawOpts(){opts.innerHTML=o.list[cur][2]();const n=opts.querySelector('.name');if(n)n.oninput=e=>{o.st().name=e.target.value.trim();draw()}}
+ cats.onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;drawCats();drawOpts()};
+ opts.onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=o.st();
+  if(b.dataset.m){const a=s[b.dataset.m],v=b.dataset.v,i=a.indexOf(v);i<0?a.push(v):a.splice(i,1)}
+  else if(b.dataset.k){const k=b.dataset.k;s[k]=typeof s[k]==='number'?Number(b.dataset.v):b.dataset.v}
+  else return;
+  draw();drawOpts()};
+ draw();drawCats();drawOpts();
+ return {draw,refresh(){draw();drawOpts()}};
+}
+const pTitle=s=>s.name?`أميرتي ${s.name}`:'أميرتي';
+const cTitle=s=>`${CT[s.type]||'كعكة'} ${s.name||''}`.trim();
+const pg=makeGame({cats:'pCats',opts:'pOpts',svg:'pSvg',title:'pTitle',list:PCATS,st:()=>P,svg_fn:princess,title_fn:pTitle});
+const cg=makeGame({cats:'cCats',opts:'cOpts',svg:'cSvg',title:'cTitle',list:CCATS,st:()=>C,svg_fn:cake,title_fn:cTitle});
+
+/* tabs */
+let TN=ls('ap_teacher')||'';
+function renderCert(){$('certTeacher').value=TN;
+ const nm=P.name||C.name||'';$('certName').value=nm;
+ $('cert').innerHTML=`<p class="kick">شهادة إنجاز وإبداع</p><h2>أنا أبدع بطريقتي</h2><p class="to">تُمنح هذه الشهادة للمبدعة</p><p class="who">${esc(nm)||'............'}</p>
+ <p class="why">تقديرًا لإبداعها في تصميم أميرتها وصنع كعكتها بأجمل الألوان والتفاصيل.</p>
+ <div class="pics"><div>${princess(P)}<b>أميرتي ${esc(nm)}</b></div><div>${cake(C)}<b>${esc(CT[C.type]||'كعكة')} ${esc(nm)}</b></div></div>
+ <div class="foot"><span>التاريخ: ${new Date().toLocaleDateString('ar-SA')}</span><span id="sig">المعلمة: ${esc(TN)||'..................'}</span></div>`;
+}
+function show(w){const m={p:['sP','tabP'],c:['sC','tabC'],t:['sT','tabT']};
+ if(w==='c'&&!C.name&&P.name){C.name=P.name;cg.refresh()}
+ if(w==='p'&&!P.name&&C.name){P.name=C.name;pg.refresh()}
+ for(const k in m){$(m[k][0]).hidden=k!==w;$(m[k][1]).setAttribute('aria-selected',k===w)}
+ if(w==='t')renderCert();
+ try{history.replaceState(null,'',{p:'#princess',c:'#cake',t:'#certificate'}[w])}catch(e){}}
+$('tabP').onclick=()=>show('p');$('tabC').onclick=()=>show('c');$('tabT').onclick=()=>show('t');
+$('certName').oninput=e=>{const v=e.target.value.trim();P.name=v;C.name=v;ls('ap_princess',P);ls('ap_cake',C);pg.refresh();cg.refresh();
+ const q=document.querySelector('#cert .who');if(q)q.textContent=v||'............';
+ document.querySelectorAll('#cert .pics b').forEach((b,i)=>b.textContent=(i?(CT[C.type]||'كعكة'):'أميرتي')+' '+v)};
+$('certTeacher').oninput=e=>{TN=e.target.value.trim();ls('ap_teacher',TN);const g=$('sig');if(g)g.textContent='المعلمة: '+(TN||'..................')};
+$('certPrint').onclick=()=>{try{window.print()}catch(e){}};
+if(location.hash==='#cake')show('c');if(location.hash==='#certificate')show('t');
+
+/* random */
+$('pRand').onclick=()=>{Object.assign(P,{skin:rnd(SKIN),hair:rnd(HAIR),hairStyle:rnd(['long','bob','braids','bun','curly']),dress:rnd(['ball','aline','short']),bodice:rnd(PAL),skirt:rnd(PAL),trim:rnd(PAL),shoeStyle:rnd(['flat','heels','boots','sneakers','ballet','mary','crystal','sandals']),eye:rnd(EYE),pat:rnd(['none','dots','stripes','hearts','stars']),patC:rnd(PAL),shoe:rnd(PAL),crown:rnd(['tiara','queen','flowers','stars']),crownC:rnd(PAL),bag:rnd(['purse','heart','star','basket','backpack','cross','case','none']),bagC:rnd(PAL),accC:rnd(PAL),acc:['necklace','earrings','bow','clip','glasses','bracelet','stickers','wand','wings','cape','pet'].filter(()=>Math.random()<.5)});pg.refresh()};
+$('cRand').onclick=()=>{Object.assign(C,{type:rnd(Object.keys(CT)),layers:rnd([1,2,3]),cake:rnd(['#8D6E63','#5D4037','#FFE0B2','#F8BBD0','#E1BEE7','#C5E1A5','#EF5350']),frost:rnd(PAL),fstyle:rnd(['drips','scallop','dots']),plate:rnd(PAL),tops:['cherry','strawberry','sprinkles','stars','flowers','candles'].filter(()=>Math.random()<.5)});cg.refresh()};
+
+/* bake */
+$('cBake').onclick=()=>{const t=$('cTitle'),svg=$('cSvg');t.textContent='الكعكة في الفرن...';svg.style.opacity='.35';
+ setTimeout(()=>{svg.style.opacity='1';t.textContent='الكعكة جاهزة! رائحتها لذيذة';svg.classList.remove('pop');void svg.offsetWidth;svg.classList.add('pop');
+  setTimeout(()=>{t.textContent=cTitle(C)},2200)},1400)};
+
+/* save + card */
+function openCard(kind){
+ const isP=kind==='p',s=isP?P:C;
+ const inner=isP?princess(s):cake(s);
+ $('cardBox').innerHTML=`<span class="ribbon">بطاقة إنجاز</span><div class="pic">${inner}</div>
+ <p class="nm">${isP?'أميرتي':esc(CT[C.type]||'كعكة')} ${esc(s.name)}</p><p class="slogan">أنا أبدع بطريقتي</p>
+ <small>صوّري الشاشة لتحتفظي ببطاقتك</small>
+ <div class="acts"><button class="btn alt" id="cardEdit">تعديل تصميمي</button><button class="btn mint" id="cardOther">${isP?'اصنعي كعكة':'ارجعي للأميرة'}</button><button class="btn" id="cardCert">شهادتي</button></div>`;
+ $('cardCert').onclick=()=>{$('ov').hidden=true;show('t')};
+ $('ov').hidden=false;
+ $('cardEdit').onclick=()=>{$('ov').hidden=true};
+ $('cardOther').onclick=()=>{$('ov').hidden=true;show(isP?'c':'p')};
+ $('cardBox').classList.remove('pop');void $('cardBox').offsetWidth;$('cardBox').classList.add('pop');
+}
+function save(kind){
+ const s=kind==='p'?P:C;
+ if(!s.name){const sec=kind==='p'?pg:cg;const list=kind==='p'?PCATS:CCATS;
+  $(kind==='p'?'pCats':'cCats').querySelector('button').click();
+  const inp=$(kind==='p'?'pOpts':'cOpts').querySelector('.name');if(inp){inp.focus();inp.placeholder='اكتبي اسمك أولاً'}return}
+ ls(kind==='p'?'ap_princess':'ap_cake',s);openCard(kind);
+}
+$('pSave').onclick=()=>save('p');$('cSave').onclick=()=>save('c');
+$('ov').onclick=e=>{if(e.target.id==='ov')$('ov').hidden=true};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('ov').hidden=true});
+</script>
